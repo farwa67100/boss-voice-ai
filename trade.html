@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trade Inquiry Agent — Baqir Ali, Qatar</title>
-<meta name="description" content="Commission agent for dried fruits, fresh fruits and vegetables, and Himalayan pink salt. Verified buyers and sellers only. Qatar.">
-<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:820px;margin:auto;padding:32px 20px}h1{font-size:32px}.card{background:#1e293b;border-radius:14px;padding:20px;margin:16px 0}a{color:#38bdf8}input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}button{background:#0284c7;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:16px;cursor:pointer;width:100%}</style></head>
+<meta name="description" content="Commission agent for dried fruits, fresh fruits and vegetables, and Himalayan pink salt. Verified buyers and sellers only. Qatar. Request a callback or send an inquiry.">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:820px;margin:auto;padding:32px 20px}h1{font-size:32px}.card{background:#1e293b;border-radius:14px;padding:20px;margin:16px 0}a{color:#38bdf8}input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box}button{background:#0284c7;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:16px;cursor:pointer;width:100%;margin:6px 0}.ghost{background:#334155}label{font-size:14px;color:#94a3b8}</style></head>
 <body><main>
 <h1>Trade Inquiry Agent</h1>
 <p><strong>Baqir Ali</strong> — Commission Agent, Qatar</p>
@@ -13,6 +13,23 @@
 <li>Commission agreed in writing before introduction</li>
 <li>No price promised before supplier confirms quote, specs and validity</li>
 <li>Markets: Qatar/Gulf, Netherlands/EU, UK, China, USA</li></ul></div>
+<div class="card"><h2>Hear the voice agent</h2>
+<p>Tap play to hear how our trade voice agent introduces the business and qualifies an inquiry. This is a browser voice demo.</p>
+<button id="play" type="button">Play voice introduction</button>
+<button id="stop" type="button" class="ghost">Stop</button>
+<p id="vstatus" style="color:#94a3b8;font-size:14px"></p></div>
+<div class="card"><h2>Request a callback</h2>
+<p>Leave your number and preferred time. We reply by email first to confirm, then call at the agreed time.</p>
+<form id="cb">
+<input id="cbname" placeholder="Your name" required>
+<input id="cbcompany" placeholder="Company name" required>
+<input id="cbcountry" placeholder="Country" required>
+<input id="cbphone" placeholder="Phone with country code, e.g. +974 ..." required>
+<label>Preferred callback time (with your timezone)</label>
+<input id="cbtime" placeholder="e.g. Tomorrow 10:00 AM Doha time" required>
+<select id="cbproduct"><option>Dried fruits / nuts</option><option>Fresh fruits / vegetables</option><option>Himalayan pink salt</option><option>Dates</option><option>Basmati rice / spices</option></select>
+<textarea id="cbmsg" rows="3" placeholder="Product, specs, quantity, target port"></textarea>
+<button type="submit">Request callback by email</button></form></div>
 <div class="card"><h2>Send an inquiry</h2>
 <form id="f">
 <input id="company" placeholder="Company name" required>
@@ -22,6 +39,12 @@
 <textarea id="msg" rows="5" placeholder="Product, specs, quantity, target port, packaging"></textarea>
 <button type="submit">Send inquiry by email</button></form>
 <p>Or email directly: <a href="mailto:baqirali.remote@gmail.com">baqirali.remote@gmail.com</a></p></div>
-<p><a href="/">← Boss Voice AI home</a></p>
-<script>document.getElementById('f').onsubmit=function(e){e.preventDefault();var s=encodeURIComponent('Trade inquiry: '+product.value+' — '+company.value);var b=encodeURIComponent('Company: '+company.value+'\nCountry: '+country.value+'\nType: '+type.value+'\nProduct: '+product.value+'\n\n'+msg.value);location.href='mailto:baqirali.remote@gmail.com?subject='+s+'&body='+b}</script>
+<p><a href="/">Boss Voice AI home</a></p>
+<script>
+var lines=["Hello, this is the trade desk for Baqir Ali, commission agent based in Qatar.","We work with verified buyers and sellers of dried fruits and nuts, fresh fruits and vegetables, and Himalayan pink salt.","Buyer pays supplier directly. No stock, and no advance to the agent. Commission is agreed in writing before any introduction.","We do not promise a price before the supplier confirms quote, specifications and validity.","To start, please send your company details, product, quantity and target port by email, or request a callback on this page. Thank you."];
+document.getElementById('play').onclick=function(){if(!('speechSynthesis' in window)){document.getElementById('vstatus').textContent='Voice not supported in this browser. Please use the callback or inquiry form.';return;}speechSynthesis.cancel();lines.forEach(function(t){var u=new SpeechSynthesisUtterance(t);u.rate=0.98;speechSynthesis.speak(u);});document.getElementById('vstatus').textContent='Playing voice introduction...';};
+document.getElementById('stop').onclick=function(){if('speechSynthesis' in window)speechSynthesis.cancel();document.getElementById('vstatus').textContent='Stopped.';};
+document.getElementById('cb').onsubmit=function(e){e.preventDefault();var s=encodeURIComponent('Callback request: '+cbproduct.value+' - '+cbcompany.value);var b=encodeURIComponent('Name: '+cbname.value+'\nCompany: '+cbcompany.value+'\nCountry: '+cbcountry.value+'\nPhone: '+cbphone.value+'\nPreferred time: '+cbtime.value+'\nProduct: '+cbproduct.value+'\n\n'+cbmsg.value);location.href='mailto:baqirali.remote@gmail.com?subject='+s+'&body='+b;};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var s=encodeURIComponent('Trade inquiry: '+product.value+' - '+company.value);var b=encodeURIComponent('Company: '+company.value+'\nCountry: '+country.value+'\nType: '+type.value+'\nProduct: '+product.value+'\n\n'+msg.value);location.href='mailto:baqirali.remote@gmail.com?subject='+s+'&body='+b;};
+</script>
 </main></body></html>
