@@ -17,6 +17,8 @@
 <p>Tap play to hear how our trade voice agent introduces the business and qualifies an inquiry. This is a browser voice demo.</p>
 <button id="play" type="button">Play voice introduction</button>
 <button id="stop" type="button" class="ghost">Stop</button>
+<button id="talk" type="button">Talk to voice agent (microphone)</button>
+<p style="color:#94a3b8;font-size:14px">Browser voice talk works where microphone speech recognition is supported (Chrome). For a real phone call, request a callback below.</p>
 <p id="vstatus" style="color:#94a3b8;font-size:14px"></p></div>
 <div class="card"><h2>Request a callback</h2>
 <p>Leave your number and preferred time. We reply by email first to confirm, then call at the agreed time.</p>
@@ -29,6 +31,7 @@
 <input id="cbtime" placeholder="e.g. Tomorrow 10:00 AM Doha time" required>
 <select id="cbproduct"><option>Dried fruits / nuts</option><option>Fresh fruits / vegetables</option><option>Himalayan pink salt</option><option>Dates</option><option>Basmati rice / spices</option></select>
 <textarea id="cbmsg" rows="3" placeholder="Product, specs, quantity, target port"></textarea>
+<label><input type="checkbox" required style="width:auto"> I agree to be contacted by email and phone about this inquiry.</label>
 <button type="submit">Request callback by email</button></form></div>
 <div class="card"><h2>Send an inquiry</h2>
 <form id="f">
@@ -46,5 +49,21 @@ document.getElementById('play').onclick=function(){if(!('speechSynthesis' in win
 document.getElementById('stop').onclick=function(){if('speechSynthesis' in window)speechSynthesis.cancel();document.getElementById('vstatus').textContent='Stopped.';};
 document.getElementById('cb').onsubmit=function(e){e.preventDefault();var s=encodeURIComponent('Callback request: '+cbproduct.value+' - '+cbcompany.value);var b=encodeURIComponent('Name: '+cbname.value+'\nCompany: '+cbcompany.value+'\nCountry: '+cbcountry.value+'\nPhone: '+cbphone.value+'\nPreferred time: '+cbtime.value+'\nProduct: '+cbproduct.value+'\n\n'+cbmsg.value);location.href='mailto:baqirali.remote@gmail.com?subject='+s+'&body='+b;};
 document.getElementById('f').onsubmit=function(e){e.preventDefault();var s=encodeURIComponent('Trade inquiry: '+product.value+' - '+company.value);var b=encodeURIComponent('Company: '+company.value+'\nCountry: '+country.value+'\nType: '+type.value+'\nProduct: '+product.value+'\n\n'+msg.value);location.href='mailto:baqirali.remote@gmail.com?subject='+s+'&body='+b;};
+
+function speak(t){if('speechSynthesis' in window){var u=new SpeechSynthesisUtterance(t);u.rate=0.98;speechSynthesis.speak(u);}document.getElementById('vstatus').textContent=t;}
+function answer(q){q=q.toLowerCase();
+if(q.includes('price')||q.includes('cost')||q.includes('rate'))return 'We do not promise a price before the supplier confirms quote, specifications and validity. Please send product, quantity and target port by email for a quote.';
+if(q.includes('commission'))return 'Commission is agreed in writing before any introduction. Buyer pays supplier directly, no stock and no advance to the agent.';
+if(q.includes('product')||q.includes('sell')||q.includes('buy'))return 'We work with dried fruits and nuts, dates, fresh fruits and vegetables, Himalayan pink salt, basmati rice and spices, for verified buyers and sellers only.';
+if(q.includes('call')||q.includes('phone')||q.includes('contact'))return 'Please request a callback on this page with your number and preferred time, or email baqirali.remote@gmail.com.';
+if(q.includes('qatar')||q.includes('where'))return 'Baqir Ali is a commission agent based in Qatar, serving Gulf, Netherlands and Europe, UK, China and USA markets.';
+return 'Thank you. Please share your company, country, product, quantity and target port by email at baqirali.remote@gmail.com, or request a callback on this page.';}
+document.getElementById('talk').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){speak('Microphone voice talk is not supported in this browser. Please use Chrome, or request a callback below.');return;}
+var r=new SR();r.lang='en-US';r.interimResults=false;
+document.getElementById('vstatus').textContent='Listening... please speak now.';
+r.onresult=function(e){var q=e.results[0][0].transcript;speak(answer(q));};
+r.onerror=function(){document.getElementById('vstatus').textContent='Could not hear. Please try again or use the callback form.';};
+r.start();};
 </script>
 </main></body></html>
