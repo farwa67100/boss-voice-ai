@@ -21,6 +21,12 @@
 <button id="talk" type="button">Talk to voice agent (microphone)</button>
 <p style="color:#94a3b8;font-size:14px">Ask about price, commission, products, or a callback. Microphone talk works in Chrome. For a real phone call, request a callback below.</p>
 <p id="vstatus" style="color:#94a3b8;font-size:14px"></p></div>
+<div class="card"><h2>Call / WhatsApp / Email</h2>
+<p>One contact point for all trade dealing:</p>
+<p><a href="tel:+97470850221">Call: +974 70850221</a></p>
+<p><a href="https://wa.me/97470850221">WhatsApp: +974 70850221</a></p>
+<p><a href="mailto:baqirali.remote@gmail.com">Email: baqirali.remote@gmail.com</a></p>
+<p style="color:#94a3b8;font-size:14px">No answer? Request a callback below with your number and preferred time — we will call you back. You can also talk to the free web voice agent above.</p></div>
 <div class="card"><h2>Request a callback</h2>
 <p>Leave your number and preferred time. We reply by email first to confirm, then call at the agreed time.</p>
 <form id="cb">
@@ -75,7 +81,7 @@ function answer(q){q=q.toLowerCase();
 if(q.includes('price')||q.includes('cost')||q.includes('rate')||q.includes('quote'))return ['trade-answer-price','We do not promise a price before the supplier confirms quote, specifications and validity. Please send product, quantity and target port by email for a quote.'];
 if(q.includes('commission')||q.includes('payment')||q.includes('pay'))return ['trade-answer-commission','Commission is agreed in writing before any introduction. Buyer pays supplier directly, no stock and no advance to the agent.'];
 if(q.includes('product')||q.includes('sell')||q.includes('buy')||q.includes('date')||q.includes('salt')||q.includes('fruit')||q.includes('nut'))return ['trade-answer-products','We work with dried fruits and nuts, dates, fresh fruits and vegetables, Himalayan pink salt, basmati rice and spices, for verified buyers and sellers only.'];
-if(q.includes('call')||q.includes('phone')||q.includes('contact')||q.includes('email'))return ['trade-answer-contact','Please request a callback on this page with your number and preferred time, or email baqirali.remote@gmail.com.'];
+if(q.includes('call')||q.includes('phone')||q.includes('contact')||q.includes('email'))return ['trade-answer-contact','Please call or WhatsApp +974 70850221, email baqirali.remote@gmail.com, or request a callback on this page with your number and preferred time.'];
 if(q.includes('qatar')||q.includes('where')||q.includes('market'))return ['trade-answer-markets','Baqir Ali is a commission agent based in Qatar, serving Gulf, Netherlands and Europe, UK, China and USA markets.'];
 return ['trade-answer-start','Thank you. Please share your company, country, product, quantity and target port by email, or request a callback on this page.'];}
 document.getElementById('talk').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
